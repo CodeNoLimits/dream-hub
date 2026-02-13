@@ -11,24 +11,21 @@
   /* Animations */
   --animate-float: float 6s ease-in-out infinite;
   --animate-glow: glow 3s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 3s linear infinite;
 
   @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
 
   @keyframes glow {
-    from {
-      box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
-    }
-    to {
-      box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
-    }
+    from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.1); }
+    to { box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
   }
 }
 
@@ -52,9 +49,193 @@
   --foreground: #ededed;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+/* ─── Premium Prose Styles ─── */
+.prose-nano {
+  color: #d1d5db;
+  line-height: 1.8;
+  font-size: 0.9375rem;
+}
+
+.prose-nano h1,
+.prose-nano h2,
+.prose-nano h3,
+.prose-nano h4 {
+  font-family: var(--font-serif);
+  color: #fff;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+  line-height: 1.3;
+}
+
+.prose-nano h1 { font-size: 2rem; }
+.prose-nano h2 {
+  font-size: 1.5rem;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+}
+.prose-nano h3 { font-size: 1.25rem; color: #ffd700; }
+.prose-nano h4 { font-size: 1.1rem; color: #9ca3af; }
+
+.prose-nano p {
+  margin-bottom: 1.25em;
+}
+
+.prose-nano a {
+  color: #ffd700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  transition: border-color 0.2s;
+}
+.prose-nano a:hover {
+  border-bottom-color: #ffd700;
+}
+
+.prose-nano strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.prose-nano em {
+  color: #d1d5db;
+  font-style: italic;
+}
+
+/* Lists */
+.prose-nano ul,
+.prose-nano ol {
+  padding-left: 1.5em;
+  margin-bottom: 1.25em;
+}
+.prose-nano ul { list-style-type: disc; }
+.prose-nano ol { list-style-type: decimal; }
+.prose-nano li {
+  margin-bottom: 0.35em;
+  color: #d1d5db;
+}
+.prose-nano li::marker {
+  color: rgba(255, 215, 0, 0.5);
+}
+
+/* Code */
+.prose-nano code {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.85em;
+  color: #fbbf24;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.prose-nano pre {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.25em 1.5em;
+  margin-bottom: 1.5em;
+  overflow-x: auto;
+  position: relative;
+}
+
+.prose-nano pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.825em;
+  color: #e5e7eb;
+  line-height: 1.7;
+}
+
+/* Blockquotes */
+.prose-nano blockquote {
+  border-left: 3px solid #ffd700;
+  background: rgba(255, 215, 0, 0.04);
+  padding: 1em 1.25em;
+  margin: 1.5em 0;
+  border-radius: 0 8px 8px 0;
+  color: #d1d5db;
+  font-style: italic;
+}
+
+.prose-nano blockquote p {
+  margin-bottom: 0;
+}
+
+/* Tables */
+.prose-nano table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.875rem;
+}
+
+.prose-nano thead {
+  border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.prose-nano th {
+  text-align: left;
+  padding: 0.75em 1em;
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.prose-nano td {
+  padding: 0.6em 1em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #d1d5db;
+}
+
+.prose-nano tbody tr:hover {
+  background: rgba(255, 215, 0, 0.03);
+}
+
+/* Horizontal Rules */
+.prose-nano hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 215, 0, 0.3), transparent);
+  margin: 2.5em 0;
+}
+
+/* Images */
+.prose-nano img {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 1.5em 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.3);
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 215, 0, 0.3);
+  color: white;
 }

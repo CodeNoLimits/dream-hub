@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Image from "next/image";
+import { Navbar } from "@/components/Navbar";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" });
@@ -32,12 +33,14 @@ export default function RootLayout({
               <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/90" />
         </div>
 
-        {/* Noise Texture for Texture */}
-         <div className="fixed inset-0 z-[-1] opacity-[0.03] pointer-events-none mix-blend-overlay" 
+        {/* Noise Texture */}
+         <div className="fixed inset-0 z-[-1] opacity-[0.03] pointer-events-none mix-blend-overlay"
              style={{ backgroundImage: 'url("https://grainy-gradients.vercel.app/noise.svg")' }}>
          </div>
 
-        <main className="relative z-10 min-h-screen flex flex-col">
+        <Navbar />
+
+        <main className="relative z-10 min-h-screen flex flex-col pt-16">
           {children}
         </main>
       </body>

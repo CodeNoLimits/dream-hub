@@ -1,14 +1,11 @@
-import path from 'path';
-import fs from 'fs';
-
 export interface DocEntry {
   slug: string;
   filename: string;
   title: string;
   subtitle: string;
   type: 'investor' | 'research' | 'architecture' | 'handover' | 'audit' | 'executive' | 'checklist' | 'guide' | 'onboarding';
-  accentColor: string; // tailwind color class
-  icon: string; // lucide icon name
+  accentColor: string;
+  icon: string;
   description: string;
 }
 
@@ -104,22 +101,6 @@ export const DOC_REGISTRY: DocEntry[] = [
     description: '30-second summary of blocking errors with step-by-step fix workflow and document comparison matrix.'
   }
 ];
-
-// On Vercel, files are in ./content/. Locally, we also use ./content/ (copied from parent).
-const ROOT_PATH = path.resolve(process.cwd(), 'content');
-
-export function getDocContent(slug: string): { entry: DocEntry; content: string } | null {
-  const entry = DOC_REGISTRY.find(d => d.slug === slug);
-  if (!entry) return null;
-
-  const filePath = path.join(ROOT_PATH, entry.filename);
-  try {
-    const content = fs.readFileSync(filePath, 'utf-8');
-    return { entry, content };
-  } catch {
-    return null;
-  }
-}
 
 export function getDocBySlug(slug: string): DocEntry | undefined {
   return DOC_REGISTRY.find(d => d.slug === slug);

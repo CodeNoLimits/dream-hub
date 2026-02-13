@@ -1,7 +1,10 @@
 import { getDreamTree } from '@/lib/filesystem';
 import { DOC_REGISTRY } from '@/lib/doc-registry';
 import { ProjectCard } from '@/components/ProjectCard';
-import { Zap, FileText, Folder, BookOpen, ArrowRight } from 'lucide-react';
+import { DashboardHero } from '@/components/DashboardHero';
+import { DocumentGrid } from '@/components/DocumentGrid';
+import { AIModuleCards } from '@/components/AIModuleCards';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
@@ -17,114 +20,101 @@ export default async function Home() {
     );
   }
 
-  // Separate folders (projects) from files
   const folders = rootNode.children.filter(c => c.type === 'directory' && c.name !== 'dream-hub');
-  const files = rootNode.children.filter(c => c.type === 'file' && c.name.endsWith('.md'));
 
   return (
-    <div className="container mx-auto px-4 py-20">
-      
-      {/* Hero Section */}
-      <div className="mb-24 text-center relative">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-nano-gold/10 blur-[100px] rounded-full pointer-events-none" />
-        
-        <h1 className="text-7xl md:text-8xl font-serif text-transparent bg-clip-text bg-gradient-to-r from-white via-nano-gold to-white mb-6 animate-float">
-          Dream Hub
-        </h1>
-        <p className="text-xl text-gray-400 max-w-2xl mx-auto font-light">
-          Your Universal Luxury Interface. <br/>
-          <span className="text-nano-gold">Powered by Nano Banana Pro × Gemini 2.5.</span>
-        </p>
+    <div className="container mx-auto px-4 py-8">
 
-        <div className="mt-10 flex justify-center gap-4 flex-wrap">
-           <div className="px-6 py-2 rounded-full border border-nano-gold/30 bg-black/40 backdrop-blur text-sm text-nano-gold flex items-center gap-2">
-             <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-             AI Agents Active
-           </div>
-           <div className="px-6 py-2 rounded-full border border-white/10 bg-black/40 backdrop-blur text-sm text-gray-300 flex items-center gap-2">
-             <Zap className="w-4 h-4 text-purple-400" />
-             {folders.length} Projects
-           </div>
-           <div className="px-6 py-2 rounded-full border border-white/10 bg-black/40 backdrop-blur text-sm text-gray-300 flex items-center gap-2">
-             <FileText className="w-4 h-4 text-cyan-400" />
-             {DOC_REGISTRY.length} Documents
-           </div>
-           <Link href="/knowledge" className="px-6 py-2 rounded-full border border-white/10 bg-black/40 backdrop-blur text-sm text-gray-300 flex items-center gap-2 hover:border-nano-gold/30 hover:text-nano-gold transition-colors">
-             <BookOpen className="w-4 h-4" />
-             Knowledge Base
-           </Link>
+      <DashboardHero folderCount={folders.length} docCount={DOC_REGISTRY.length} />
+
+      {/* AI Modules Section */}
+      <section className="mb-24">
+        <div className="flex items-center gap-4 mb-10">
+          <div className="w-1 h-8 bg-gradient-to-b from-cyan-400 to-transparent rounded-full" />
+          <div>
+            <h2 className="text-3xl font-serif text-white">AI Laboratory</h2>
+            <p className="text-sm text-gray-500 mt-1">Multimodal AI tools powered by Gemini 2.5</p>
+          </div>
         </div>
-      </div>
+
+        <AIModuleCards />
+      </section>
 
       {/* Documents Section */}
-      <section className="mb-20">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <span className="w-10 h-[1px] bg-nano-gold block" />
-            <h2 className="text-3xl font-serif text-white">Strategic Documents</h2>
+      <section className="mb-24">
+        <div className="flex items-center justify-between mb-10">
+          <div className="flex items-center gap-4">
+            <div className="w-1 h-8 bg-gradient-to-b from-nano-gold to-transparent rounded-full" />
+            <div>
+              <h2 className="text-3xl font-serif text-white">Strategic Documents</h2>
+              <p className="text-sm text-gray-500 mt-1">{DOC_REGISTRY.length} curated intelligence reports</p>
+            </div>
           </div>
-          <Link href="/knowledge" className="text-sm text-gray-500 hover:text-nano-gold transition-colors flex items-center gap-1">
-            View All <ArrowRight className="w-4 h-4" />
+          <Link href="/knowledge" className="text-sm text-gray-500 hover:text-nano-gold transition-colors flex items-center gap-2 group">
+            View All <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {DOC_REGISTRY.map((doc, idx) => (
-            <Link
-              key={doc.slug}
-              href={`/doc/${doc.slug}`}
-              className="group bg-black/30 border border-white/5 hover:border-white/20 rounded-xl p-6 transition-all duration-300 hover:bg-white/5 relative overflow-hidden"
-            >
-              {/* Accent dot */}
-              <div 
-                className="absolute top-0 right-0 w-20 h-20 opacity-10 group-hover:opacity-20 transition-opacity"
-                style={{ background: `radial-gradient(circle at top right, ${doc.accentColor}, transparent)` }}
-              />
-              
-              <div className="flex items-start gap-3 mb-3">
-                <span 
-                  className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest"
-                  style={{ color: doc.accentColor, backgroundColor: doc.accentColor + '15' }}
-                >
-                  {doc.type}
-                </span>
-              </div>
-
-              <h3 className="text-lg font-serif text-white group-hover:text-nano-gold transition-colors mb-1">
-                {doc.title}
-              </h3>
-              <p className="text-xs text-gray-500 mb-3">{doc.subtitle}</p>
-              <p className="text-xs text-gray-600 leading-relaxed line-clamp-2">
-                {doc.description}
-              </p>
-
-              <div className="mt-4 flex items-center gap-2 text-nano-gold text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                Read Document <ArrowRight className="w-3 h-3" />
-              </div>
-            </Link>
-          ))}
-        </div>
+        <DocumentGrid />
       </section>
 
       {/* Projects Section */}
-      <section className="mb-20">
-        <div className="flex items-center gap-3 mb-8">
-          <span className="w-10 h-[1px] bg-nano-gold block" />
-          <h2 className="text-3xl font-serif text-white">Project Spaces</h2>
-          <span className="text-sm text-gray-500 ml-2">({folders.length})</span>
+      <section className="mb-24">
+        <div className="flex items-center gap-4 mb-10">
+          <div className="w-1 h-8 bg-gradient-to-b from-purple-500 to-transparent rounded-full" />
+          <div>
+            <h2 className="text-3xl font-serif text-white">Project Spaces</h2>
+            <p className="text-sm text-gray-500 mt-1">{folders.length} active workspaces</p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {folders.map((child, index) => (
             <ProjectCard key={child.path} node={child} index={index} />
           ))}
         </div>
       </section>
 
-      {/* Footer Branding */}
-      <div className="mt-32 text-center text-gray-600 text-sm font-light tracking-widest uppercase">
-         Powered by Dream OS V5 &bull; CodeNoLimits &bull; Na Nach Nachma Nachman MeUman
-      </div>
+      {/* Portfolio Preview */}
+      <section className="mb-24">
+        <div className="flex items-center justify-between mb-10">
+          <div className="flex items-center gap-4">
+            <div className="w-1 h-8 bg-gradient-to-b from-cyan-400 to-transparent rounded-full" />
+            <div>
+              <h2 className="text-3xl font-serif text-white">Portfolio</h2>
+              <p className="text-sm text-gray-500 mt-1">Deployed projects &amp; consulting services</p>
+            </div>
+          </div>
+          <Link href="/portfolio" className="text-sm text-gray-500 hover:text-nano-gold transition-colors flex items-center gap-2 group">
+            View All <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Link href="/portfolio" className="group bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 hover:border-nano-gold/20 transition-all">
+            <div className="text-3xl font-serif text-nano-gold mb-2">9</div>
+            <div className="text-white font-medium mb-1">Live Projects</div>
+            <div className="text-sm text-gray-500">From e-commerce to AI platforms</div>
+          </Link>
+          <a href="https://dreamnova-consult.vercel.app" target="_blank" rel="noopener noreferrer" className="group bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 hover:border-cyan-500/20 transition-all">
+            <div className="text-3xl font-serif text-cyan-400 mb-2">AI</div>
+            <div className="text-white font-medium mb-1">DreamNova Consult</div>
+            <div className="text-sm text-gray-500">Diagnostic, Audit, POC, Custom Dev</div>
+          </a>
+          <a href="https://dreamnova-formation-ia.vercel.app" target="_blank" rel="noopener noreferrer" className="group bg-white/[0.03] border border-white/[0.06] rounded-2xl p-6 hover:border-emerald-500/20 transition-all">
+            <div className="text-3xl font-serif text-emerald-400 mb-2">IA</div>
+            <div className="text-white font-medium mb-1">Formation IA</div>
+            <div className="text-sm text-gray-500">AI training &amp; certification programs</div>
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-16 py-12 border-t border-white/5 text-center">
+        <p className="text-gray-600 text-sm font-light tracking-widest uppercase">
+          Dream Hub &bull; DreamNova &bull; Na Nach Nachma Nachman MeUman
+        </p>
+      </footer>
     </div>
   );
 }
